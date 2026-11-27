@@ -1,0 +1,208 @@
+.site-header {
+  width: 100%;
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid #edf0f7;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 24px rgba(20, 40, 90, 0.055);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+.header-top {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.header-search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.header-mobile-search {
+  display: none;
+}
+
+.mobile-menu-wrapper {
+  display: none;
+}
+
+.mobile-menu-toggle {
+  border: none;
+  background: transparent;
+  color: #17213c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 12px 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mobile-menu a {
+  padding: 12px;
+  color: #17213c;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+  color: #0754ed;
+  background: #f0f5ff;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .header-container {
+    padding: 0 20px;
+  }
+
+  .header-top {
+    gap: 15px;
+  }
+
+  .header-search {
+    padding: 0 8px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 14px;
+  }
+
+  .header-top {
+    min-height: 58px;
+    gap: 12px;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  .header-mobile-search {
+    display: block;
+    padding: 0 0 12px;
+  }
+
+  .mobile-menu-wrapper {
+    display: block;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0 10px;
+  }
+
+  .header-top {
+    gap: 8px;
+  }
+}
+
+/* =================================
+   HEADER TYPOGRAPHY IMPROVEMENTS
+================================= */
+
+.header-top {
+  min-height: 60px;
+}
+
+/* Navigation fonts */
+
+.main-navigation {
+  min-height: 50px;
+}
+
+.navigation-links {
+  gap: 32px;
+}
+
+.navigation-links a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.location-button {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Wishlist, Cart, Account */
+
+.header-actions {
+  gap: 27px;
+  padding-top: 5px;
+}
+
+.header-action {
+  gap: 4px;
+}
+
+.action-icon {
+  position: relative;
+  top: 3px;
+}
+
+.action-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.action-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .header-top {
+    min-height: 58px;
+  }
+
+  .header-actions {
+    gap: 14px;
+    padding-top: 3px;
+  }
+
+  .action-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .action-label {
+    font-size: 10px;
+  }
+}

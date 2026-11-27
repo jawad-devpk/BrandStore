@@ -1,0 +1,125 @@
+/* =================================
+   PRODUCT SECTIONS
+================================= */
+
+.product-section {
+  width: 100%;
+  margin: 28px 0;
+}
+
+/* Section Header */
+
+.product-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.product-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.product-section-heading h2 {
+  color: #101828;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 3px;
+}
+
+.product-section-heading p {
+  color: #667085;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.product-section-icon {
+  flex-shrink: 0;
+}
+
+.icon-trending {
+  color: #0754ed;
+}
+
+.icon-star {
+  color: #ffb51b;
+  fill: #ffb51b;
+}
+
+/* View All */
+
+.product-view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0754ed;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.25s ease;
+}
+
+.product-view-all:hover {
+  gap: 10px;
+}
+
+/* Product Grid */
+/* DealCard ka existing design reuse hoga */
+
+.product-section .deals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .product-section .deals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .product-section .deals-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-section-heading h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .product-section .deals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .product-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .product-section-heading p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .product-section-heading {
+    gap: 7px;
+  }
+
+  .product-section-icon {
+    width: 23px;
+    height: 23px;
+  }
+}
