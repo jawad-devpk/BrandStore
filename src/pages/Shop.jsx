@@ -1,20 +1,31 @@
 import { Link } from "react-router-dom";
 
 import ProductSection from "../components/ProductSections/ProductSection";
-import { trendingProducts } from "../data/trendingProductsData";
-import { recommendedProducts } from "../data/recommendedProductsData";
+import useProducts from "../hooks/useProducts";
 
 import "./Pages.css";
 
 function Shop() {
+  const { products, loading, error } = useProducts();
+
+  const trendingProducts = products.filter(
+    (product) => product.collection === "trending",
+  );
+
+  const recommendedProducts = products.filter(
+    (product) => product.collection === "recommended",
+  );
+
   return (
     <main className="inner-page shop-page">
       <section className="page-hero shop-hero">
         <div className="page-hero-content">
           <span className="page-eyebrow">DISCOVER OUR COLLECTION</span>
+
           <h1>
             Find Products You'll <span>Love.</span>
           </h1>
+
           <p>
             Explore our collection of trending products and handpicked
             favourites, all in one place.
@@ -31,6 +42,7 @@ function Shop() {
             <strong>STORE</strong>
             <small>YOUR STYLE. YOUR CHOICE.</small>
           </div>
+
           <div className="shop-art-tag">NEW COLLECTION</div>
         </div>
       </section>
@@ -46,6 +58,14 @@ function Shop() {
           View Special Offers →
         </Link>
       </section>
+
+      {loading && <p className="api-status">Loading products...</p>}
+
+      {error && (
+        <p className="api-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <ProductSection
         title="Trending Products"

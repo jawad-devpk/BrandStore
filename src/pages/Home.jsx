@@ -9,27 +9,45 @@ import ProductSection from "../components/ProductSections/ProductSection";
 import CollectionsSection from "../components/Home/CollectionsSection";
 import NewsletterSection from "../components/Home/NewsletterSection";
 
-import { trendingProducts } from "../data/trendingProductsData";
-
-import { recommendedProducts } from "../data/recommendedProductsData";
-
 import "../components/ProductSections/styles/ProductSection.css";
 
+import useProducts from "../hooks/useProducts";
+
 function Home() {
+  const { products, loading, error } = useProducts();
+
+  const trendingProducts = products.filter(
+    (product) => product.collection === "trending",
+  );
+
+  const recommendedProducts = products.filter(
+    (product) => product.collection === "recommended",
+  );
+
+  const dealProducts = products.filter(
+    (product) => product.collection === "deals",
+  );
+
   return (
     <main className="home-page-container">
       <div className="home-top-section">
         <HeroCarousel />
       </div>
 
-      {/* Store Benefits */}
       <Benefits />
 
-      <DealsSection />
+      {loading && <p className="api-status">Loading products...</p>}
+
+      {error && (
+        <p className="api-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <DealsSection products={dealProducts} />
 
       <PromoBanners />
 
-      {/* Trending Products */}
       <ProductSection
         title="Trending Products"
         subtitle="Most Loved Products This Week"
@@ -38,7 +56,6 @@ function Home() {
         link="/shop"
       />
 
-      {/* Recommended Products */}
       <ProductSection
         title="Recommended For You"
         subtitle="Handpicked just for you"

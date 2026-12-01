@@ -31,42 +31,60 @@ input:focus-visible {
   background: linear-gradient(90deg, #075bff 0%, #2d78ff 65%, #7ba7ff 100%);
   box-shadow: 0 0 10px rgba(7, 91, 255, 0.38);
   pointer-events: none;
-  transition: width 0.35s ease, opacity 0.18s ease;
+  transition:
+    width 0.35s ease,
+    opacity 0.18s ease;
   opacity: 0;
 }
 
 .navigation-progress.active {
   width: 92%;
   opacity: 1;
-  animation: navigation-progress-complete 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: navigation-progress-complete 620ms cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
 }
 
 @keyframes navigation-progress-complete {
-  75% { width: 88%; }
-  100% { width: 100%; }
+  75% {
+    width: 88%;
+  }
+  100% {
+    width: 100%;
+  }
 }
 
 .announcement-bar {
   width: 100%;
-  min-height: 38px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   background:
-    linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.09) 50%, transparent 100%),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.09) 50%,
+      transparent 100%
+    ),
     linear-gradient(120deg, #0645c8 0%, #075bff 55%, #176cff 100%);
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.1px;
-  box-shadow: inset 0 -1px rgba(255,255,255,0.12);
+  box-shadow: inset 0 -1px rgba(255, 255, 255, 0.12);
   animation: announcement-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes announcement-enter {
-  from { opacity: 0; transform: translateY(-100%); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .app-main {
@@ -74,8 +92,14 @@ input:focus-visible {
 }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 480px) {

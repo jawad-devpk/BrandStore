@@ -5,6 +5,7 @@ import Shop from "../pages/Shop";
 import Deals from "../pages/Deals";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
+import ProductDetails from "../pages/ProductDetails";
 
 function AppRoutes() {
   return (
@@ -18,6 +19,9 @@ function AppRoutes() {
       <Route path="/about" element={<About />} />
 
       <Route path="/contact" element={<Contact />} />
+
+      <Route path="/product/:id" element={<ProductDetails />} />
+
 
       <Route path="*" element={<h1>404 - Page Not Found</h1>} />
     </Routes>
